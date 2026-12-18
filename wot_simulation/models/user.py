@@ -676,35 +676,50 @@ class User(mesa.Agent):
         """Exchange trust tables with direct peers to propagate transitive trust."""
         config = self.model.config
         target_ids = list(self.model.agents_by_id.keys())
-        friends = [
-            self.model.agents_by_id[friend_id]
+        id_to_index = {uid: index for index, uid in enumerate(target_ids)}
+        friend_indices = [
+            id_to_index[friend_id]
             for friend_id in self.out_follow_links
-            if friend_id in self.model.agents_by_id
+            if friend_id in id_to_index
         ]
+        self_index = id_to_index[self.unique_id]
+        cache = getattr(self.model, "_trust_exchange_cache", None)
+        if cache is None:
+            cache = self.model._trust_exchange_cache = {}
 
         for category in config.categories:
-            if friends:
-                trust_in_friend = np.array(
-                    [self._get_direct_trust(friend.unique_id, category) for friend in friends]
-                )
+            cache_key = (self.model.steps, category)
+            if cache_key not in cache:
                 direct = np.array(
                     [
-                        [friend._get_direct_trust(target_id, category) for target_id in target_ids]
-                        for friend in friends
+                        [agent._get_direct_trust(target_id, category) for target_id in target_ids]
+                        for agent in self.model.agents_by_id.values()
                     ]
                 )
                 transitive = np.array(
                     [
-                        [friend._get_transitive_trust(target_id, category) for target_id in target_ids]
-                        for friend in friends
+                        [agent._get_transitive_trust(target_id, category) for target_id in target_ids]
+                        for agent in self.model.agents_by_id.values()
                     ]
                 )
+                cache[cache_key] = (direct, transitive)
+
+            direct, transitive = cache[cache_key]
+            if friend_indices:
+                trust_in_friend = direct[self_index, friend_indices]
+                direct_friends = direct[friend_indices, :]
+                transitive_friends = transitive[friend_indices, :]
                 scores = np.maximum(
-                    trust_in_friend[:, None] * direct,
-                    trust_in_friend[:, None] * transitive,
+                    trust_in_friend[:, None] * direct_friends,
+                    trust_in_friend[:, None] * transitive_friends,
                 ).max(axis=0)
             else:
                 scores = np.zeros(len(target_ids))
+
+            # The original loop skips the agent itself. Preserve that value
+            # while replacing the rest of this agent's row for the next agent.
+            scores[self_index] = transitive[self_index, self_index]
+            transitive[self_index, :] = scores
 
             for index, target_id in enumerate(target_ids):
                 if target_id == self.unique_id:
