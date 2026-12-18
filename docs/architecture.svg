@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="960" height="620" fill="#fafafa"/>
+  <text x="480" y="30" text-anchor="middle" font-size="18" font-weight="bold">wot-engagement-simulation architecture</text>
+
+  <!-- Entry points row -->
+  <rect x="60" y="60" width="180" height="52" rx="8" fill="#e8f0fe" stroke="#3367d6"/>
+  <text x="150" y="82" text-anchor="middle" font-weight="bold">CLI</text>
+  <text x="150" y="100" text-anchor="middle" font-size="11">wot_simulation.cli</text>
+
+  <rect x="390" y="60" width="180" height="52" rx="8" fill="#e8f0fe" stroke="#3367d6"/>
+  <text x="480" y="82" text-anchor="middle" font-weight="bold">Solara UI (optional)</text>
+  <text x="480" y="100" text-anchor="middle" font-size="11">wot_simulation.visualization</text>
+
+  <rect x="720" y="60" width="180" height="52" rx="8" fill="#e8f0fe" stroke="#3367d6"/>
+  <text x="810" y="82" text-anchor="middle" font-weight="bold">pytest suite</text>
+  <text x="810" y="100" text-anchor="middle" font-size="11">tests/</text>
+
+  <!-- Core row -->
+  <rect x="240" y="170" width="480" height="60" rx="8" fill="#e6f4ea" stroke="#188038"/>
+  <text x="480" y="194" text-anchor="middle" font-weight="bold">TrustNetworkModel (Mesa)</text>
+  <text x="480" y="214" text-anchor="middle" font-size="11">5-phase tick: write → fetch → read &amp; evaluate → gossip → expire</text>
+
+  <!-- Agents row -->
+  <rect x="60" y="270" width="255" height="120" rx="8" fill="#fff8e1" stroke="#f9ab00"/>
+  <text x="187" y="292" text-anchor="middle" font-weight="bold">User agents</text>
+  <text x="187" y="312" text-anchor="middle" font-size="11">lurkers 87% · active 11% · bots 2%</text>
+  <text x="187" y="332" text-anchor="middle" font-size="11">direct + transitive trust per category</text>
+  <text x="187" y="350" text-anchor="middle" font-size="11">expertise, political position,</text>
+  <text x="187" y="368" text-anchor="middle" font-size="11">dynamic follow / unfollow</text>
+
+  <rect x="345" y="270" width="270" height="120" rx="8" fill="#fce8e6" stroke="#d93025"/>
+  <text x="480" y="292" text-anchor="middle" font-weight="bold">Content &amp; wrappers</text>
+  <text x="480" y="312" text-anchor="middle" font-size="11">Post: truth value, topic, political lean</text>
+  <text x="480" y="330" text-anchor="middle" font-size="11">Wrapper: ENDORSE / DEBUNK ratings</text>
+  <text x="480" y="348" text-anchor="middle" font-size="11">TTL + cold-post garbage collection</text>
+  <text x="480" y="372" text-anchor="middle" font-size="11">ModelConfig: seed, thresholds,</text>
+  <text x="480" y="388" text-anchor="middle" font-size="11">effort economy parameters</text>
+
+  <!-- Scoring row -->
+  <rect x="645" y="270" width="255" height="120" rx="8" fill="#f3e8fd" stroke="#8430ce"/>
+  <text x="772" y="292" text-anchor="middle" font-weight="bold">Ranking algorithms</text>
+  <text x="772" y="314" text-anchor="middle" font-size="11">WoT: 0.5·direct + 0.3·transitive</text>
+  <text x="772" y="330" text-anchor="middle" font-size="11">      + 0.2·rater aggregate, ×age decay</text>
+  <text x="772" y="352" text-anchor="middle" font-size="11">Engagement: emotional charge ×</text>
+  <text x="772" y="368" text-anchor="middle" font-size="11">√engagement × personalization</text>
+  <text x="772" y="384" text-anchor="middle" font-size="11">× viral boost × age decay</text>
+
+  <!-- Analysis row -->
+  <rect x="130" y="430" width="330" height="110" rx="8" fill="#e0f7f4" stroke="#00796b"/>
+  <text x="295" y="452" text-anchor="middle" font-weight="bold">wot_simulation.analysis</text>
+  <text x="295" y="472" text-anchor="middle" font-size="11">trust-graph construction</text>
+  <text x="295" y="490" text-anchor="middle" font-size="11">community detection (structural / belief)</text>
+  <text x="295" y="508" text-anchor="middle" font-size="11">bridge nodes, network metrics</text>
+  <text x="295" y="526" text-anchor="middle" font-size="11">SnapshotDataCollector → time series</text>
+
+  <!-- Outputs row -->
+  <rect x="530" y="430" width="330" height="110" rx="8" fill="#eceff1" stroke="#546e7a"/>
+  <text x="695" y="452" text-anchor="middle" font-weight="bold">Reproducible outputs (docs/results/)</text>
+  <text x="695" y="472" text-anchor="middle" font-size="11">*_timeseries.csv, results_summary.csv</text>
+  <text x="695" y="490" text-anchor="middle" font-size="11">core_metrics_comparison.png</text>
+  <text x="695" y="508" text-anchor="middle" font-size="11">degree_distribution.png</text>
+  <text x="695" y="526" text-anchor="middle" font-size="11">run_metadata.json</text>
+
+  <!-- Edges -->
+  <line x1="150" y1="112" x2="380" y2="168" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="480" y1="112" x2="480" y2="168" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="810" y1="112" x2="580" y2="168" stroke="#555" marker-end="url(#arrow)"/>
+
+  <line x1="330" y1="230" x2="215" y2="268" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="480" y1="230" x2="480" y2="268" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="630" y1="230" x2="745" y2="268" stroke="#555" marker-end="url(#arrow)"/>
+
+  <line x1="250" y1="390" x2="280" y2="428" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="660" y1="390" x2="620" y2="428" stroke="#555" marker-end="url(#arrow)"/>
+  <line x1="772" y1="390" x2="772" y2="428" stroke="#888" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="460" y1="540" x2="528" y2="540" stroke="#555" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wot-engagement-simulation"
+version = "1.0.0"
+description = "Agent-based simulation comparing Web-of-Trust and engagement-based feed ranking"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-only" }
+authors = [{ name = "René Češka" }]
+keywords = ["agent-based-model", "web-of-trust", "disinformation", "mesa", "simulation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+]
+dependencies = [
+    "mesa>=3.0.0",
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+ui = ["solara>=1.35", "plotly>=5.22", "anywidget>=0.9.13", "starlette<0.38"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+wot-compare = "wot_simulation.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wot_simulation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
