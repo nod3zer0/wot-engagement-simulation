@@ -675,36 +675,43 @@ class User(mesa.Agent):
     def phase_exchange(self) -> None:
         """Exchange trust tables with direct peers to propagate transitive trust."""
         config = self.model.config
+        target_ids = list(self.model.agents_by_id.keys())
+        friends = [
+            self.model.agents_by_id[friend_id]
+            for friend_id in self.out_follow_links
+            if friend_id in self.model.agents_by_id
+        ]
 
         for category in config.categories:
-            for target_id in self.model.agents_by_id.keys():
+            if friends:
+                trust_in_friend = np.array(
+                    [self._get_direct_trust(friend.unique_id, category) for friend in friends]
+                )
+                direct = np.array(
+                    [
+                        [friend._get_direct_trust(target_id, category) for target_id in target_ids]
+                        for friend in friends
+                    ]
+                )
+                transitive = np.array(
+                    [
+                        [friend._get_transitive_trust(target_id, category) for target_id in target_ids]
+                        for friend in friends
+                    ]
+                )
+                scores = np.maximum(
+                    trust_in_friend[:, None] * direct,
+                    trust_in_friend[:, None] * transitive,
+                ).max(axis=0)
+            else:
+                scores = np.zeros(len(target_ids))
+
+            for index, target_id in enumerate(target_ids):
                 if target_id == self.unique_id:
                     continue
-
-                max_trust = 0.0
-
-                # Check all friends
-                for friend_id in self.out_follow_links:
-                    friend = self.model.agents_by_id.get(friend_id)
-                    if not friend:
-                        continue
-
-                    my_trust_in_friend = self._get_direct_trust(friend_id, category)
-
-                    # Friend's direct trust to target
-                    friend_direct_to_target = friend._get_direct_trust(target_id, category)
-                    path_via_direct = my_trust_in_friend * friend_direct_to_target
-
-                    # Friend's transitive trust to target
-                    friend_transitive_to_target = friend._get_transitive_trust(target_id, category)
-                    path_via_transitive = my_trust_in_friend * friend_transitive_to_target
-
-                    max_trust = max(max_trust, path_via_direct, path_via_transitive)
-
-                # Update transitive trust cache
                 if target_id not in self.transitive_trust:
                     self.transitive_trust[target_id] = [0.5] * len(config.categories)
-                self.transitive_trust[target_id][category] = max_trust
+                self.transitive_trust[target_id][category] = float(scores[index])
 
     def _update_follows(self) -> None:
         """Dynamically add/remove follows based on content quality."""
