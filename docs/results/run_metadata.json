@@ -1,0 +1,33 @@
+{
+  "configuration": {
+    "users": 200,
+    "steps": 200,
+    "seed": 42,
+    "scorecard_tail_steps": 20,
+    "agent_mix": {
+      "lurkers": 0.87,
+      "active": 0.11,
+      "bots": 0.02
+    }
+  },
+  "topology": {
+    "wot": {
+      "nodes": 200,
+      "edges": 5182,
+      "avg_clustering": 0.855,
+      "power_law_exponent": 0.866,
+      "modularity": -0.013
+    },
+    "engagement_centralized": {
+      "nodes": 200,
+      "edges": 6155,
+      "avg_clustering": 0.866,
+      "power_law_exponent": 0.882,
+      "modularity": -0.004
+    }
+  },
+  "bot_share_of_active_agents": {
+    "wot": 0.02,
+    "engagement_centralized": 0.02
+  }
+}

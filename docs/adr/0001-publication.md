@@ -104,3 +104,11 @@ are simulation evidence, not real-world proof.
   not carried over; the ADR is the record of that decision.
 - The Solara UI ships as an optional extra and is best-effort; the supported
   interface is the CLI and the test suite.
+
+## Verification
+
+- `python3 -m pytest tests` passed all 20 tests.
+- A 20-user × 5-step baseline was captured before the gossip optimization. Vectorizing the computation and then caching per-tick matrices both produced byte-identical `results_summary.csv`, both time-series CSVs, and `run_metadata.json`.
+- The final uninterrupted `python3 -m wot_simulation.cli --users 200 --steps 200 --seed 42 --out docs/results` completed in 8 minutes 52 seconds and produced all six documented files. Earlier short tool deadlines, not a simulation failure, had prevented this run from completing.
+- The published table is taken directly from `results_summary.csv`; no provisional values were committed. Topology exponents in `run_metadata.json` are 0.866 (WoT) and 0.882 (engagement).
+- The extreme scorecard is explicitly documented as a model-calibration limitation, not as an estimated real-world effect size.
